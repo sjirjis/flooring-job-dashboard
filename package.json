@@ -1,0 +1,21 @@
+{
+  "name": "flooring-job-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node scripts/setup.mjs && wrangler dev --local --var HOMEPAGE_URL:http://localhost:4310/ --port 4330 --test-scheduled",
+    "test": "node tests/e2e.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.1.0",
+    "@fontsource/barlow-condensed": "^5.1.0",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "^4.10.38",
+    "playwright": "^1.49.0",
+    "wrangler": "^4.0.0"
+  }
+}

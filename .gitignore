@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+public/vendor/
+tests/out/
+.dev.vars*
+.env*
+*.log
