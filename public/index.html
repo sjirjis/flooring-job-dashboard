@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkfield Surfaces: shop board (demo)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23143d33'/><path d='M8 7h5v13h11v5H8z' fill='%23ffb547'/></svg>">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demobar">
+  <span><strong>Demo site.</strong> The business is made up.</span>
+  <a class="tourlink" href="tour.mp4">&#9654; Watch the tour (2:06)</a>
+  <span class="demobar-links"><a id="homeLink" href="#">&larr; Portfolio</a><a id="upworkLink" href="#" target="_blank" rel="noopener">Message me on Upwork</a></span>
+</div>
+<section class="tourband" aria-labelledby="tourTitle" style="--t-ink:#143d33;--t-accent:#a62f0e">
+  <div class="tourwrap">
+    <a class="tourplay" href="tour.mp4" aria-label="Watch the video, 2:06"><img src="tour.jpg" alt="" width="1280" height="720"><span class="tourbtn"><span aria-hidden="true">&#9654;</span> Watch the video <small>2:06</small></span></a>
+    <div class="tourtext">
+      <h2 id="tourTitle">What this could do for a business</h2>
+      <ul><li>Shortages show up a day early</li><li>Less paperwork at the end of the day</li><li>No guessing how the day went</li></ul>
+    </div>
+  </div>
+</section>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><div><b>Larkfield Surfaces</b><small>Cabinets &middot; Countertops &middot; Flooring</small></div></div>
+  <div class="freshness">
+    <span id="fresh" class="fresh" role="status">Loading</span>
+    <button id="syncBtn" class="btn btn-light" type="button">Sync now</button>
+    <button id="panelBtn" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="panel">Behind the scenes</button>
+  </div>
+</header>
+<nav class="tabs" aria-label="Main">
+  <a href="#board" data-tab="board"><span class="long">Morning board</span><span class="short">Board</span></a>
+  <a href="#tickets" data-tab="tickets"><span class="long">Tomorrow's pick tickets</span><span class="short">Tickets</span></a>
+  <a href="#field" data-tab="field"><span class="long">Field check-in</span><span class="short">Field</span></a>
+  <a href="#inbox" data-tab="inbox"><span class="long">Inbox (Simulated)</span><span class="short">Inbox</span></a>
+  <a href="#how" data-tab="how"><span class="long">How it works</span><span class="short">How</span></a>
+</nav>
+<div id="alert" role="alert"></div>
+<main id="main" tabindex="-1"><p class="loading">Opening the shop board&hellip;</p></main>
+<footer>
+  <p>Larkfield Surfaces is a made-up business. All jobs, people and builders are sample data.</p>
+  <button id="resetBtn" class="linkbtn" type="button">Reset this demo</button>
+</footer>
+<aside id="panel" class="panel" aria-label="Behind the scenes" hidden>
+  <div class="panel-head"><h2>Behind the scenes</h2><button id="panelClose" class="btn btn-ghost" type="button">Close</button></div>
+  <p class="sim-tag">Simulated job system</p>
+  <p class="panel-note">The job and ordering software here is a stand-in with made-up data. Our sync only reads from it.</p>
+  <fieldset class="tryit">
+    <legend>Try breaking it</legend>
+    <label class="switch"><input type="checkbox" id="failSwitch"><span>Make the job system fail</span></label>
+    <button id="changeBtn" class="btn" type="button">Change something in the job system</button>
+    <p id="changeNote" class="panel-note"></p>
+    <button id="panelSync" class="btn btn-solid" type="button">Sync now</button>
+  </fieldset>
+  <h3>What just happened</h3>
+  <ol id="log" class="log" aria-live="polite"></ol>
+</aside>
+<dialog id="jobDialog"></dialog>
+<script type="module" src="app.js"></script>
+<script type="module" src="tour.js"></script>
+</body>
+</html>
