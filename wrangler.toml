@@ -1,0 +1,24 @@
+name = "larkfield-flooring-demo"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = ["/tour.mp4", "/api/*", "/sim/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "flooring-demo"
+database_id = "00000000-0000-0000-0000-000000000000" # use your own
+
+# One hourly timer; src/worker.js picks the job by the hour. The account allows only a few timers in all.
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+HOMEPAGE_URL = "https://steven-portfolio.steven-cc4.workers.dev/"
+UPWORK_URL = "https://www.upwork.com/freelancers/~01fefd062f114e8558"
+SANDBOX_TTL_SECONDS = "86400"
