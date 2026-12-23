@@ -1,0 +1,28 @@
+.tourlink { font-weight: 600; white-space: nowrap; }
+dialog.tour { position: fixed; inset: 0; margin: auto; width: min(1120px, calc(100vw - 24px), calc((100vh - 90px) * 16 / 9)); max-width: none; height: fit-content; max-height: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+dialog.tour::backdrop { background: rgb(0 0 0 / .78); }
+dialog.tour video { display: block; width: 100%; height: auto; background: #111; border-radius: 6px; }
+dialog.tour .tourclose { display: block; margin: 0 0 8px auto; padding: 8px 16px; min-height: 40px; border: 0; border-radius: 4px; background: #fff; color: #111; font: inherit; font-weight: 600; cursor: pointer; }
+dialog.tour .tourclose:focus-visible, dialog.tour video:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media print { .tourlink { display: none; } }
+.tourband { background: var(--t-ink); color: #fff; margin: 0; padding: 22px 16px; border: solid rgb(255 255 255 / .14); border-width: 1px 0; }
+/* The small link is only for when the large panel isn't showing. */
+:is(.demobar, .demo-banner):has(+ .tourband:not([hidden])) .tourlink { display: none; }
+.tourband[hidden] { display: none; }
+.tourwrap { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 400px); gap: 24px 48px; align-items: center; justify-content: center; }
+.tourplay { position: relative; display: block; border-radius: 8px; overflow: hidden; color: #fff; text-decoration: none; }
+.tourplay img { display: block; width: 100%; height: auto; }
+.tourbtn { position: absolute; left: 10.4%; bottom: 11%; display: flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 6px; background: var(--t-accent); color: #fff; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+.tourbtn small { font-size: .9rem; font-weight: 400; }
+.tourplay:hover .tourbtn { background: var(--t-ink); }
+.tourplay:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.tourband h2 { margin: 0 0 14px; color: #fff; font-size: 1.6rem; line-height: 1.25; }
+.tourband ul { margin: 0; padding: 0; list-style: none; }
+.tourband li { margin: 0; padding: 9px 0; border-top: 1px solid rgb(255 255 255 / .22); font-size: 1.05rem; line-height: 1.4; }
+@media (max-width: 800px) {
+  .tourband { padding: 14px 16px 16px; }
+  .tourwrap { grid-template-columns: minmax(0, 560px); gap: 12px; }
+  .tourtext { display: none; }
+  .tourbtn { padding: 9px 16px; font-size: 1rem; }
+}
+@media print { .tourband { display: none; } }
